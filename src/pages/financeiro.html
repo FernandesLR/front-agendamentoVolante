@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+    <!-- CONTAINER PRINCIPAL (Mesma estrutura do index.html) -->
+    <div class="flex flex-col md:flex-row min-h-screen">
+
+        <!-- NAV LATERAL (WEB) / TOP NAV (MOBILE) -->
+        <aside class="w-full md:w-64 bg-slate-900 text-white p-6 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="bg-blue-600 p-2 rounded-lg text-white">🐾</div>
+                    <span class="text-xl font-bold tracking-wide">VetVolante</span>
+                </div>
+                <nav class="space-y-2">
+                    <a href="../../index.html" class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-3 rounded-lg transition">
+                        🗓️ Agenda do Dia
+                    </a>
+                    <a href="#" class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-3 rounded-lg transition">
+                        👥 Meus Pacientes
+                    </a>
+                    <a href="#" class="flex items-center gap-3 text-slate-400 hover:text-white px-4 py-3 rounded-lg transition">
+                        📍 Regiões de Atendimento
+                    </a>
+                    <!-- Item Ativo em Azul -->
+                    <a href="#" class="flex items-center gap-3 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium">
+                        📈 Financeiro
+                    </a>
+                </nav>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-800 text-sm text-slate-400">
+                Dr. Silva • Veterinário Volante
+            </div>
+        </aside>
+
+        <!-- ÁREA DE CONTEÚDO -->
+        <main class="flex-1 p-4 md:p-8 space-y-6">
+            
+            <!-- HEADER + SELETOR DE MÊS -->
+            <header class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800">Controle Financeiro</h1>
+                    <p class="text-sm text-slate-500">Acompanhe o faturamento mensal e os repasses das clínicas</p>
+                </div>
+
+                <!-- Seletor de Período -->
+                <div class="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2 shadow-sm">
+                    <span class="text-xs font-semibold uppercase text-slate-400">Período:</span>
+                    <select id="mes-select" class="text-sm font-semibold text-slate-700 bg-transparent focus:outline-none cursor-pointer">
+                        <option value="2026-10">Outubro 2026</option>
+                        <option value="2026-09">Setembro 2026</option>
+                        <option value="2026-08">Agosto 2026</option>
+                        <option value="2026-07">Julho 2026</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- CARDS DE RESUMO (KPIs) -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Total Faturado -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-slate-500">Total Faturado</span>
+                        <span class="text-xs bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded">Previsto</span>
+                    </div>
+                    <p class="text-3xl font-bold text-slate-800">R$ 12.450,00</p>
+                    <p class="text-xs text-slate-400 mt-2">28 atendimentos realizados no mês</p>
+                </div>
+
+                <!-- Valor Recebido -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500 border-y border-r border-slate-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-slate-500">Recebido (Pago)</span>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded">75%</span>
+                    </div>
+                    <p class="text-3xl font-bold text-emerald-600">R$ 9.350,00</p>
+                    <p class="text-xs text-slate-400 mt-2">4 clínicas com repasse concluído</p>
+                </div>
+
+                <!-- Valor Pendente -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-amber-500 border-y border-r border-slate-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium text-slate-500">Pendente de Pagamento</span>
+                        <span class="text-xs bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded">25%</span>
+                    </div>
+                    <p class="text-3xl font-bold text-amber-600">R$ 3.100,00</p>
+                    <p class="text-xs text-slate-400 mt-2">2 clínicas aguardando pagamento</p>
+                </div>
+            </section>
+
+            <!-- DASHBOARD DE FATURAMENTO MENSAL -->
+            <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <h2 class="font-bold text-slate-800">Faturamento por Mês</h2>
+                        <p class="text-xs text-slate-500">Histórico dos últimos 6 meses (clique em um mês para filtrar)</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-slate-600">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-600"></span> Pago</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400"></span> Pendente</span>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Barras em Tailwind -->
+                <div class="grid grid-cols-6 gap-3 sm:gap-6 items-end h-44 pt-4 border-b border-slate-100 px-2">
+                    <!-- Mai -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer group">
+                        <span class="text-xs font-semibold text-slate-500 opacity-0 group-hover:opacity-100 transition">R$ 8,2k</span>
+                        <div class="w-full max-w-[44px] bg-blue-200 group-hover:bg-blue-400 rounded-t-lg transition" style="height: 58%;"></div>
+                        <span class="text-xs text-slate-500 font-medium">Mai</span>
+                    </div>
+                    <!-- Jun -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer group">
+                        <span class="text-xs font-semibold text-slate-500 opacity-0 group-hover:opacity-100 transition">R$ 9,5k</span>
+                        <div class="w-full max-w-[44px] bg-blue-200 group-hover:bg-blue-400 rounded-t-lg transition" style="height: 68%;"></div>
+                        <span class="text-xs text-slate-500 font-medium">Jun</span>
+                    </div>
+                    <!-- Jul -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer group">
+                        <span class="text-xs font-semibold text-slate-500 opacity-0 group-hover:opacity-100 transition">R$ 11,0k</span>
+                        <div class="w-full max-w-[44px] bg-blue-200 group-hover:bg-blue-400 rounded-t-lg transition" style="height: 80%;"></div>
+                        <span class="text-xs text-slate-500 font-medium">Jul</span>
+                    </div>
+                    <!-- Ago -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer group">
+                        <span class="text-xs font-semibold text-slate-500 opacity-0 group-hover:opacity-100 transition">R$ 10,1k</span>
+                        <div class="w-full max-w-[44px] bg-blue-200 group-hover:bg-blue-400 rounded-t-lg transition" style="height: 73%;"></div>
+                        <span class="text-xs text-slate-500 font-medium">Ago</span>
+                    </div>
+                    <!-- Set -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer group">
+                        <span class="text-xs font-semibold text-slate-500 opacity-0 group-hover:opacity-100 transition">R$ 13,8k</span>
+                        <div class="w-full max-w-[44px] bg-blue-200 group-hover:bg-blue-400 rounded-t-lg transition" style="height: 95%;"></div>
+                        <span class="text-xs text-slate-500 font-medium">Set</span>
+                    </div>
+                    <!-- Out (Mês Selecionado) -->
+                    <div class="flex flex-col items-center gap-2 h-full justify-end cursor-pointer">
+                        <span class="text-xs font-bold text-blue-600">R$ 12,4k</span>
+                        <div class="w-full max-w-[44px] flex flex-col justify-end rounded-t-lg overflow-hidden ring-2 ring-blue-600 ring-offset-2" style="height: 88%;">
+                            <div class="w-full bg-amber-400" style="height: 25%;" title="Pendente: R$ 3.100"></div>
+                            <div class="w-full bg-blue-600" style="height: 75%;" title="Pago: R$ 9.350"></div>
+                        </div>
+                        <span class="text-xs text-blue-600 font-bold">Out</span>
+                    </div>
+                </div>
+            </section>
+</body>
+</html>
