@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const API_URL = "http://localhost:8080/clinica/auth"
+=======
+const API_URL = "https://accursed-spooky-apparition-69gv757wv57vh9pg-9090.app.github.dev/clinica/auth"
+>>>>>>> 09c614e (atualização)
 // https://accursed-spooky-apparition-69gv757wv57vh9pg-8080.app.github.dev/clinica/auth/register
 
 // Controle do modo
